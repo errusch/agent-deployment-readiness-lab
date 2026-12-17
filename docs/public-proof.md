@@ -1,33 +1,17 @@
-# Public Proof
+# From the client email to the plan
 
-This page is the public proof path for the repo.
+Start with [Acme’s request](../examples/inbox/onboarding/complete_request.json). Sarah Kim asks for a pilot by April 15. The internal note identifies Jane Doe as the account owner. Both names matter, and they answer different questions.
 
-If someone only spends a few minutes on the project, this is the shortest route to understanding that it is more than a prompt-to-markdown demo.
+## At review
 
-## What To Open First
+Check who supplied each answer and whether the proposed rollout reflects what Acme asked for. The graph pauses here so the reviewer can request changes.
 
-- Request packet: [`../examples/inbox/onboarding/complete_request.json`](../examples/inbox/onboarding/complete_request.json)
-- Validation schema: [`../examples/schemas/onboarding_required_fields.json`](../examples/schemas/onboarding_required_fields.json)
-- File-backed sample output: [`../examples/sample_outputs/onboarding_plan.md`](../examples/sample_outputs/onboarding_plan.md)
+![An onboarding plan waiting for a reviewer to decide whether to proceed](assets/review_interrupt.png)
 
-## Review Interrupt
+## After approval
 
-This is the human review checkpoint after the graph has validated the intake packet, analyzed the workflow, and drafted a pilot plan.
+The [sample document](../examples/sample_outputs/onboarding_plan.md) records intake evidence, the proposed work and the points where someone needs to review it. Approval saves the plan without contacting the client.
 
-![Review interrupt](./assets/review_interrupt.png)
+![Example of a completed onboarding plan with intake evidence and proposed stages](assets/final_output.png)
 
-## Final Output
-
-This is the resulting file-backed onboarding plan. It includes:
-
-- deterministic intake validation
-- evidence snippets for required fields
-- pilot workflow stages
-- human review points and guardrails
-
-![Final output](./assets/final_output.png)
-
-## Notes
-
-- LangSmith traces still exist for live runs and remain useful for deeper inspection.
-- The screenshots on this page are meant to be the no-friction proof path for external reviewers.
+[Try the same check with two missing answers](../README.md#run-the-example-offline)

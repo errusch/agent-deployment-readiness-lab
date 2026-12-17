@@ -1,33 +1,9 @@
-# Current Limitations
+# What the lab can establish
 
-## Runtime
+The offline examples exercise field checks and review decisions. The demo responses are fixed, so these runs cannot establish how accurately a live model would interpret a new request. The evaluation script checks section names. The tests also cover missing fields, evidence and review outcomes.
 
-- Uses in-memory checkpointing for local development only
-- Assumes one configured model provider
-- Uses structured LLM calls rather than a richer tool-execution loop
-- Includes an offline demo mode that validates the workflow shape but does not represent real model behavior
+A field can be present and still be wrong. The validator looks for a labeled answer and gives metadata priority. It does not reconcile conflicting dates across a thread. A reviewer can override a recommendation to revise.
 
-## UX
+The graph keeps checkpoints in memory. A restart loses the review session. The application has no sign-in, access controls, retention policy or persistent audit history of its own. It reads local files and has no inbox integration. Use fictional examples.
 
-- No inbox or web UI yet
-- Interrupt responses are handled through LangGraph runtime tooling rather than a custom reviewer surface
-
-## Evaluation
-
-- The starter eval harness checks for section presence, not output quality
-- No rubric scoring yet
-- No trajectory-level evaluation yet
-
-## Security
-
-- No authentication or permission model
-- No PII handling policy
-- No audit trail beyond LangSmith tracing if enabled
-
-## What I Would Add Next
-
-- persistent checkpointer
-- authenticated review surface
-- richer business tools and retrieval
-- stronger LangSmith evals
-- output persistence and comparison across runs
+Before connecting a client system I’d need a named owner for each action, a way to restrict access and a record of who approved the handoff. The [pilot plan](pilot.md) covers the operational checks.

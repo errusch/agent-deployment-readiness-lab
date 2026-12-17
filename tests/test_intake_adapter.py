@@ -73,3 +73,29 @@ def test_build_brief_from_request_mentions_missing_fields():
     brief = build_brief_from_request(packet, report)
     assert "Validation summary:" in brief
     assert "missing_required_fields: none" in brief
+
+
+def test_blank_timeline_does_not_borrow_the_contact_line():
+    packet = build_complete_packet()
+    packet.thread[0].body = (
+        "Implementation goal: Route onboarding requests.\r\n"
+        "Timeline:   \r\n"
+        "Primary contact: Sarah Kim"
+    )
+    report = validate_request_packet(packet, load_validation_schema())
+    assert report.readiness_verdict == "needs_context"
+    assert report.missing_required_fields == ["timeline"]
+    assert "primary_contact" in report.present_fields
+
+
+def test_later_timeline_can_fill_an_empty_label():
+    packet = build_complete_packet()
+    packet.thread[0].body = (
+        "Implementation goal: Route onboarding requests.\n"
+        "Timeline:\n"
+        "Primary contact: Sarah Kim\n"
+        "Timeline: April 15"
+    )
+    report = validate_request_packet(packet, load_validation_schema())
+    timeline = next(field for field in report.field_results if field.name == "timeline")
+    assert timeline.evidence_snippets == ["thread[1] client: Timeline: April 15"]

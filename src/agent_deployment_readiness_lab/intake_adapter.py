@@ -74,14 +74,15 @@ def _find_metadata_evidence(packet: RequestPacket, field_name: str) -> tuple[str
 
 
 def _thread_evidence(packet: RequestPacket, label: str) -> tuple[str | None, list[str]]:
-    pattern = re.compile(rf"(?im)^\s*{re.escape(label)}\s*:\s*(.+?)\s*$")
+    # Match a single line so an empty label cannot consume the next field.
+    pattern = re.compile(rf"{re.escape(label)}\s*:\s*(.+)", re.IGNORECASE)
     for index, message in enumerate(packet.thread, start=1):
-        match = pattern.search(message.body)
-        if match:
-            value = _normalize_value(match.group(1))
-            if value:
-                snippet = match.group(0).strip()
-                return value, [f"thread[{index}] {message.sender}: {snippet}"]
+        for line in message.body.splitlines():
+            match = pattern.fullmatch(line.strip())
+            if match:
+                value = _normalize_value(match.group(1))
+                if value:
+                    return value, [f"thread[{index}] {message.sender}: {line.strip()}"]
     return None, []
 
 
